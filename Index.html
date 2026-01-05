@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Urvi 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top,#1b2735,#090a0f);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* CANVAS FOR STARS */
+canvas{position:fixed;inset:0;z-index:-1;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;display:flex;justify-content:space-around;padding:14px 0;
+  background:rgba(255,255,255,0.05);backdrop-filter:blur(14px);z-index:10;
+}
+nav a{color:#bbb;text-decoration:none;font-size:13px;cursor:pointer;}
+nav a:hover{color:#fff}
+
+/* SECTIONS */
+section{
+  min-height:100vh;padding:120px 22px 40px;display:none;animation:fade .8s ease;
+}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:none}}
+
+h1{font-weight:600;font-size:2.2rem;margin-bottom:15px;}
+p{max-width:700px;margin:auto;line-height:1.9;opacity:.9;text-align:center;}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.06);
+  border-radius:22px;
+  padding:34px;
+  margin:25px auto;
+  max-width:750px;
+  box-shadow:0 25px 50px rgba(0,0,0,.5);
+  text-align:center;
+  position:relative;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:30px;
+  padding:15px 38px;
+  border-radius:50px;
+  border:none;
+  background:#fff;
+  color:#111;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+}
+
+/* SLIDER */
+.slider{width:92%;max-width:380px;margin:30px auto;overflow:hidden;border-radius:20px;}
+.slides{display:flex;width:400%;animation:slide 22s infinite;}
+.slides img{width:100%;}
+@keyframes slide{0%{transform:translateX(0)}25%{transform:translateX(-100%)}50%{transform:translateX(-200%)}75%{transform:translateX(-300%)}100%{transform:translateX(0)}}
+
+/* VIDEO */
+video{width:92%;max-width:380px;border-radius:20px;box-shadow:0 18px 45px rgba(0,0,0,.6);}
+
+/* MUSIC TOGGLE */
+.music{position:fixed;bottom:20px;right:20px;background:rgba(255,255,255,.1);padding:12px 20px;border-radius:30px;font-size:13px;cursor:pointer;}
+
+/* CONFETTI */
+.confetti{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;opacity:.8;z-index:50;pointer-events:none;}
+
+/* HEARTS / CANDLES / BALLOONS */
+.heart{position:fixed;font-size:18px;animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+
+/* SIGNATURE */
+.sign{margin-top:45px;font-style:italic;opacity:.75;font-size:14px;}
+
+/* TYPING */
+#typing{font-weight:500;font-size:1.2rem;border-right:2px solid #fff;display:inline-block;white-space:nowrap;overflow:hidden;margin-top:15px;}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<nav>
+  <a onclick="go('home')">Home</a>
+  <a onclick="go('story')">Story</a>
+  <a onclick="go('memories')">Memories</a>
+  <a onclick="go('video')">Moment</a>
+  <a onclick="go('wish')">Wish</a>
+  <a onclick="go('treasure')">Treasure</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="card">
+    <h1>Hey Urvi 🎁</h1>
+    <p>This is a small surprise made just for you. Tap below to start.</p>
+    <button class="btn" onclick="go('story')">Start →</button>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="card">
+    <h1>24 February 2007</h1>
+    <p>Your special day — born to shine and bring joy.</p>
+    <p class="sign" id="age"></p>
+    <button class="btn" onclick="go('memories')">Next</button>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <div class="card">
+    <h1>Memories</h1>
+    <div class="slider">
+      <div class="slides">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+      </div>
+    </div>
+    <button class="btn" onclick="go('video')">Next</button>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="card">
+    <h1>Special Moment</h1>
+    <video controls>
+      <source src="memory.mp4" type="video/mp4">
+    </video>
+    <button class="btn" onclick="go('wish')">Next</button>
+  </div>
+</section>
+
+<!-- WISH -->
+<section id="wish">
+  <div class="card">
+    <h1>Happy Birthday, Urvi 🎂</h1>
+    <div id="typing"></div>
+    <button class="btn" onclick="showSecret()">Reveal Secret 💌</button>
+    <p class="sign" id="secret" style="display:none;">You are amazing, keep shining 🌟 — From someone who loves seeing you happy ❤️</p>
+  </div>
+</section>
+
+<!-- SECRET TREASURE -->
+<section id="treasure">
+  <div class="card">
+    <h1>🎉 Secret Treasure 🎉</h1>
+    <p>Enter the special password to unlock your gift:</p>
+    <input type="password" id="pass" placeholder="Type password..." style="padding:10px;border-radius:8px;border:none;width:70%;margin-top:10px;">
+    <button class="btn" onclick="checkPass()">Unlock</button>
+    <p id="treasure-msg" class="sign"></p>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<div class="music" onclick="toggleMusic()">🎵 Music</div>
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// NAVIGATION
+function go(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// MUSIC
+let play=false;
+function toggleMusic(){
+  const m=document.getElementById("bgm");
+  play?m.pause():m.play();
+  play=!play;
+}
+
+// STAR BACKGROUND
+const c=document.getElementById("stars");
+const ctx=c.getContext("2d");
+let w,h,stars=[];
+function resize(){w=c.width=innerWidth; h=c.height=innerHeight;}
+window.onresize=resize; resize();
+for(let i=0;i<150;i++){stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6,s:Math.random()*0.6});}
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";stars.forEach(st=>{ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fill();st.y+=st.s;if(st.y>h)st.y=0;});requestAnimationFrame(draw);}
+draw();
+
+// AGE CALCULATION
+const birth=new Date(2007,1,24);
+const now=new Date();
+const age=now.getFullYear()-birth.getFullYear()-(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth() && now.getDate()<birth.getDate())?1:0);
+document.getElementById("age").innerText=`You are ${age} years old today 🎉`;
+
+// CONFETTI
+function confettiEffect(){for(let i=0;i<200;i++){let c=document.createElement("div");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=['#ff0','#ff6','#f0f','#0ff','#0f0'][Math.floor(Math.random()*5)];c.style.width=c.style.height=Math.random()*8+5+"px";document.body.appendChild(c);setTimeout(()=>c.remove(),5000);}}
+
+// SECRET MESSAGE + TYPING
+function showSecret(){
+  confettiEffect();
+  const msg="You are amazing, keep shining 🌟 — From someone who loves seeing you happy ❤️";
+  const typing=document.getElementById("typing");
+  typing.innerHTML="";
+  let i=0;
+  const interval=setInterval(()=>{
+    if(i<msg.length){typing.innerHTML+=msg.charAt(i); i++;} 
+    else {clearInterval(interval); document.getElementById("secret").style.display="block";}
+  },60);
+}
+
+// HEARTS FLOAT
+setInterval(()=>{const h=document.createElement("div");h.className="heart";h.innerHTML="💖";h.style.left=Math.random()*100+"vw";h.style.animationDuration=(3+Math.random()*3)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),6000);},700);
+
+// SECRET TREASURE PASSWORD
+const PASSWORD="URVI2007";
+function checkPass(){
+  const val=document.getElementById("pass").value.toUpperCase();
+  const msg=document.getElementById("treasure-msg");
+  if(val===PASSWORD){
+    msg.innerHTML="✨ Surprise! ✨ You unlocked your special gift 💖";
+    ultimateSurprise();
+  } else {msg.innerHTML="❌ Incorrect, try again!";}
+}
+
+// ULTIMATE SURPRISE: CONFETTI + STARS + CANDLES + FIREWORKS + BALLOONS + MUSIC SWITCH
+function ultimateSurprise(){
+  confettiEffect();shootingStars();floatingCandles();floatingBalloons();fireworks();switchMusic();
+}
+
+// SHOOTING STARS
+function shootingStars(){for(let i=0;i<20;i++){let star=document.createElement("div");star.className="confetti";star.style.width=star.style.height="4px";star.style.background="#fff";star.style.left=Math.random()*100+"vw";document.body.appendChild(star);let top=0;let id=setInterval(()=>{const t=parseFloat(star.style.top);const l=parseFloat(star.style.left);if(top>window.innerHeight||l<0||l>window.innerWidth){clearInterval(id);star.remove();}star.style.top=(top+Math.random()*12+5)+"px";star.style.left=l+"px";top+=1;},30);setTimeout(()=>star.remove(),5000);}}
+
+// FLOATING CANDLES
+function floatingCandles(){for(let i=0;i<10;i++){let c=document.createElement("div");c.className="heart";c.innerHTML="🕯️";c.style.fontSize=(15+Math.random()*10)+"px";c.style.left=Math.random()*100+"vw";c.style.animationDuration=(4+Math.random()*3)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),7000);}}
+
+// FLOATING BALLOONS
+function floatingBalloons(){const colors=['#ff4b5c','#ffe156','#6bf178','#57c7ff','#a66cff'];for(let i=0;i<15;i++){let b=document.createElement("div");b.className="heart";b.innerHTML="🎈";b.style.fontSize=(20+Math.random()*15)+"px";b.style.left=Math.random()*100+"vw";b.style.animationDuration=(4+Math.random()*3)+"s";b.style.color=colors[Math.floor(Math.random()*colors.length)];document.body.appendChild(b);setTimeout(()=>b.remove(),8000);}}
+
+// SIMPLE FIREWORKS
+function fireworks(){for(let i=0;i<15;i++){let f=document.createElement("div");f.className="confetti";f.style.width=f.style.height="5px";f.style.background=['#ff0','#ff6','#f0f','#0ff','#0f0','#ff4b5c','#6bf178'][Math.floor(Math.random()*7)];f.style.left=Math.random()*100+"vw";f.style.top=Math.random()*50+"vh";document.body.appendChild(f);let angle=Math.random()*2*Math.PI;let speed=4+Math.random()*6;let id=setInterval(()=>{const top=parseFloat(f.style.top);const left=parseFloat(f.style.left);if(top>window.innerHeight||left<0||left>window.innerWidth){clearInterval(id);f.remove();}f.style.top=(top+speed*Math.sin(angle))+"px";f.style.left=(left+speed*Math.cos(angle))+"px";},30);setTimeout(()=>f.remove(),5000);}}
+
+function switchMusic(){const bgm=document.getElementById("bgm");bgm.src="climax.mp3";bgm.play();}
+</script>
+
+</body>
+</html>
